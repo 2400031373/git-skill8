@@ -16,67 +16,91 @@ public class ProductController {
         this.repo = repo;
     }
 
-    // findBy
+    // ---------------- Get All Products ----------------
+    @GetMapping
+    public List<Product> getAllProducts() {
+        return repo.findAll();
+    }
+
+    // ---------------- Save Product ----------------
+    @PostMapping("/add")
+    public Product addProduct(@RequestBody Product product) {
+        return repo.save(product);
+    }
+
+    // ---------------- findBy Category ----------------
     @GetMapping("/category/{category}")
     public List<Product> byCategory(@PathVariable String category) {
         return repo.findByCategory(category);
     }
 
-    // And
+    // ---------------- findBy Name ----------------
+    @GetMapping("/name/{name}")
+    public Product byName(@PathVariable String name) {
+        return repo.findByName(name);
+    }
+
+    // ---------------- And Condition ----------------
     @GetMapping("/category/{category}/price/{price}")
     public List<Product> byCategoryAndPrice(@PathVariable String category,
                                             @PathVariable double price) {
         return repo.findByCategoryAndPriceGreaterThan(category, price);
     }
 
-    // Or
+    // ---------------- Or Condition ----------------
     @GetMapping("/or")
     public List<Product> byCategoryOrName(@RequestParam String category,
                                           @RequestParam String name) {
         return repo.findByCategoryOrName(category, name);
     }
 
-    // Between
+    // ---------------- Between ----------------
     @GetMapping("/filter")
     public List<Product> between(@RequestParam double min,
                                  @RequestParam double max) {
         return repo.findByPriceBetween(min, max);
     }
 
-    
+    // ---------------- Like ----------------
     @GetMapping("/search")
     public List<Product> like(@RequestParam String keyword) {
         return repo.findByNameLike("%" + keyword + "%");
     }
 
-    
+    // ---------------- Greater Than ----------------
     @GetMapping("/expensive/{price}")
     public List<Product> greaterThan(@PathVariable double price) {
         return repo.findByPriceGreaterThan(price);
     }
 
- 
+    // ---------------- Count ----------------
     @GetMapping("/count/{category}")
     public long count(@PathVariable String category) {
         return repo.countByCategory(category);
     }
 
-    // existsBy
+    // ---------------- Exists ----------------
     @GetMapping("/exists/{name}")
     public boolean exists(@PathVariable String name) {
         return repo.existsByName(name);
     }
 
-   
+    // ---------------- Delete ----------------
     @DeleteMapping("/delete/{name}")
     public String delete(@PathVariable String name) {
         repo.deleteByName(name);
         return "Product deleted successfully";
     }
 
-    // JPQL sorting
-    @GetMapping("/sorted")
-    public List<Product> sorted() {
-        return repo.sortByPrice();
+    // ---------------- Sorting Asc ----------------
+    @GetMapping("/sorted/asc")
+    public List<Product> sortedAsc() {
+        return repo.sortByPriceAsc();
+    }
+
+    // ---------------- Sorting Desc ----------------
+    @GetMapping("/sorted/desc")
+    public List<Product> sortedDesc() {
+        return repo.sortByPriceDesc();
     }
 }
